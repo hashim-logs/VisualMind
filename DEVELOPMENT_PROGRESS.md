@@ -40,3 +40,10 @@
 - “Explain photosynthesis as a process diagram.”
 - “Visualize the causes of inflation as a concept map.”
 - “Plot a quadratic function and explain how changing its coefficients changes the curve.”
+
+## Diagnostic follow-up
+
+- The earlier HTTP 429 was mapped by status alone. No original quota violation or retry delay was retained. The server now records selected structured error fields and Retry-After while dropping raw provider messages and metadata. The 429 regression test uses a fixture.
+- Chromium rendered all 14 built-in examples plus schema-validated bar chart, timeline, graph, treemap and heatmap specimens. Excalidraw now loads bundled fonts, fits its drawing and uses the correct dark canvas contrast. The digestive example had overlapping labels. Excalidraw and Kroki were also checked in the production build.
+- Kroki requires external access. On this proxy-only network, direct Node fetch failed with ECONNREFUSED. Running with `NODE_USE_ENV_PROXY=1 npm run dev` on Node 24.22.3 allowed the Graphviz example to render using the real Kroki service.
+- Local browser results do not establish live Gemini inference. Google documents [Hydrogen](https://ai.google.dev/gemini-api/docs/models/gemini-4-hydrogen), [generateContent](https://ai.google.dev/api/generate-content) and [project rate limits](https://ai.google.dev/gemini-api/docs/rate-limits). Unauthenticated model lookup and generation both returned 403 PERMISSION_DENIED, ACCESS_DENIED, without quota or retry information.

@@ -37,6 +37,25 @@ function providerError(status: number): { status: number; message: string } {
   return { status: 502, message: `Gemini request failed with status ${status}. No alternate model will be used.` }
 }
 
+// Only retain structured fields. Provider messages and metadata can echo credentials or input.
+const diagnosticText = z.string().max(256).optional()
+const providerFailure = z.object({
+  error: z.object({
+    code: z.number().optional(),
+    status: diagnosticText,
+    details: z.array(z.object({
+      reason: diagnosticText,
+      retryDelay: diagnosticText,
+      violations: z.array(z.object({
+        quotaMetric: diagnosticText,
+        quotaId: diagnosticText,
+        quotaValue: z.union([z.string(), z.number()]).optional(),
+        quotaDimensions: z.object({ model: diagnosticText, location: diagnosticText }).optional(),
+      })).optional(),
+    })).optional(),
+  }),
+})
+
 async function requestHydrogen(prompt: string, signal: AbortSignal, maxOutputTokens = 8192): Promise<string> {
   const apiKey = process.env.GEMINI_API_KEY?.trim()
   if (!apiKey) throw Object.assign(new Error('Hydrogen is not configured. Add GEMINI_API_KEY to the server environment and restart the app.'), { status: 503 })
@@ -58,6 +77,13 @@ async function requestHydrogen(prompt: string, signal: AbortSignal, maxOutputTok
   }
 
   if (!response.ok) {
+    const parsed = providerFailure.safeParse(await response.json().catch(() => null))
+    const diagnostic = JSON.stringify({
+      http: response.status,
+      retryAfter: response.headers.get('retry-after'),
+      ...parsed.data?.error,
+    })
+    console.warn('Gemini request failed', diagnostic.replaceAll(apiKey, '[redacted]'))
     const mapped = providerError(response.status)
     throw Object.assign(new Error(mapped.message), { status: mapped.status })
   }

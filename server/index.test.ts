@@ -126,6 +126,28 @@ describe('Hydrogen-only AI API', () => {
     expect(observedKey).toBe('test-key-not-a-real-secret')
   })
 
+  it('retains only sanitized quota and retry diagnostics on the server', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    try {
+      const violation = { quotaMetric: 'requests', quotaId: 'perMinute', quotaValue: '5', quotaDimensions: { model: 'gemini-4-hydrogen' } }
+      const error = {
+        code: 429, status: 'RESOURCE_EXHAUSTED', message: 'private message',
+        details: [{ violations: [violation] }, { retryDelay: '12s' }, { reason: process.env.GEMINI_API_KEY }],
+      }
+      vi.stubGlobal('fetch', vi.fn(async (input: string | URL | Request, init?: RequestInit) =>
+        String(input).startsWith(baseUrl) ? realFetch(input, init) :
+          Response.json({ error }, { status: 429, headers: { 'Retry-After': '12' } })))
+      const response = await fetch(`${baseUrl}/api/test-hydrogen`, { method: 'POST' })
+      expect(response.status).toBe(429)
+      expect(JSON.parse(warn.mock.calls[0][1])).toEqual({
+        http: 429, code: 429, status: 'RESOURCE_EXHAUSTED', retryAfter: '12',
+        details: [{ violations: [violation] }, { retryDelay: '12s' }, { reason: '[redacted]' }],
+      })
+    } finally {
+      warn.mockRestore()
+    }
+  })
+
   it('proxies validated Kroki SVG requests through the documented endpoint', async () => {
     let targetUrl = ''
     let postedSource = ''
