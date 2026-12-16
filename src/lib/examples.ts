@@ -1,0 +1,193 @@
+import type { VisualSpec } from './spec.js'
+
+export const examples: VisualSpec[] = [
+  {
+    type: 'mathematical-simulation', title: 'Compound interest', description: 'Watch savings grow over time as interest earns interest.',
+    subject: 'Mathematics · Finance', explanation: 'Compound interest adds earned interest back to the balance, so future interest is calculated on a growing amount.',
+    template: 'compound-interest', formula: 'A = P(1 + r/n)^(nt)',
+    variables: [
+      { id: 'principal', label: 'Starting balance', min: 100, max: 20000, step: 100, default: 5000, unit: '$' },
+      { id: 'rate', label: 'Annual rate', min: 0.01, max: 0.15, step: 0.005, default: 0.06, unit: '%' },
+      { id: 'years', label: 'Time', min: 1, max: 40, step: 1, default: 20, unit: 'years' },
+    ],
+    derived: [{ label: 'Final balance', expression: 'balance', unit: '$' }],
+    assumptions: ['Interest is compounded annually for this simplified model.', 'No deposits, withdrawals, taxes, or fees.'],
+    limitations: ['Actual investment returns vary and are not guaranteed.'],
+  },
+  {
+    type: 'mathematical-simulation', title: 'Supply and demand', description: 'Explore how price shifts the quantity buyers want and sellers offer.',
+    subject: 'Economics', explanation: 'In this simplified market, demand falls as price rises while supply grows. Their intersection is the equilibrium.',
+    template: 'supply-demand', formula: 'Qd = a − bP  ·  Qs = c + dP',
+    variables: [
+      { id: 'demand', label: 'Demand intercept', min: 40, max: 160, step: 5, default: 120, unit: 'units' },
+      { id: 'supply', label: 'Supply intercept', min: 0, max: 80, step: 5, default: 20, unit: 'units' },
+      { id: 'slope', label: 'Market sensitivity', min: 1, max: 8, step: 0.5, default: 3, unit: '' },
+    ],
+    assumptions: ['Illustrative linear curves, not observed market data.'],
+    limitations: ['Real markets have many interacting factors and curves are rarely linear.'],
+  },
+  {
+    type: 'mathematical-simulation', title: 'Projectile motion', description: 'Adjust launch speed and angle to explore a simplified trajectory.',
+    subject: 'Physics', explanation: 'Ignoring air resistance, horizontal speed stays constant while gravity accelerates the projectile downward.',
+    template: 'projectile-motion', formula: 'x = v₀ cos(θ)t  ·  y = v₀ sin(θ)t − ½gt²',
+    variables: [
+      { id: 'speed', label: 'Launch speed', min: 5, max: 50, step: 1, default: 25, unit: 'm/s' },
+      { id: 'angle', label: 'Launch angle', min: 10, max: 80, step: 1, default: 45, unit: '°' },
+    ],
+    assumptions: ['Level ground and constant gravitational acceleration of 9.81 m/s².'],
+    limitations: ['Air resistance, wind, and the projectile’s size are ignored.'],
+  },
+  {
+    type: 'step-animation', title: 'Binary search', description: 'Find a value in a sorted list by repeatedly halving the search range.',
+    subject: 'Computer science', explanation: 'Binary search compares the target with the middle value, then discards the half that cannot contain the answer.',
+    steps: [
+      { title: 'Start', description: 'Search for 23 in the sorted list [3, 7, 11, 18, 23, 31, 42].', values: { range: '0–6', target: 23 } },
+      { title: 'Check the middle', description: 'Middle index 3 holds 18. Since 23 is larger, search the right half.', values: { range: '4–6', checked: 18 } },
+      { title: 'Narrow the range', description: 'Middle index 5 holds 31. Since 23 is smaller, keep the left part.', values: { range: '4–4', checked: 31 } },
+      { title: 'Found it', description: 'Index 4 holds 23. The value is found in three comparisons.', values: { range: '4', result: '23' } },
+    ],
+    assumptions: ['The list is already sorted.'],
+    limitations: ['Binary search requires efficient access to the middle element.'],
+  },
+  {
+    type: 'process-diagram', title: 'Photosynthesis', description: 'A simplified view of how plants convert light into stored chemical energy.',
+    subject: 'Biology', explanation: 'Chloroplasts use light energy to help convert water and carbon dioxide into glucose and oxygen.',
+    nodes: [
+      { id: 'light', label: 'Sunlight', explanation: 'Light supplies energy for the reactions.', position: [40, 100] },
+      { id: 'water', label: 'Water', explanation: 'Roots absorb water, which moves to the leaves.', position: [40, 250] },
+      { id: 'leaf', label: 'Chloroplast', explanation: 'Chlorophyll captures light energy in leaf cells.', position: [300, 170] },
+      { id: 'sugar', label: 'Glucose', explanation: 'The plant stores chemical energy in sugar molecules.', position: [570, 100] },
+      { id: 'oxygen', label: 'Oxygen', explanation: 'Oxygen is released as a by-product.', position: [570, 250] },
+      { id: 'co2', label: 'Carbon dioxide', explanation: 'Leaves take in carbon dioxide from the air.', position: [300, 350] },
+    ],
+    edges: [
+      { source: 'light', target: 'leaf', label: 'energy' }, { source: 'water', target: 'leaf', label: 'input' },
+      { source: 'co2', target: 'leaf', label: 'input' }, { source: 'leaf', target: 'sugar', label: 'stores energy' },
+      { source: 'leaf', target: 'oxygen', label: 'releases' },
+    ],
+    assumptions: ['Simplified overview of photosynthesis.'],
+    limitations: ['The light-dependent and Calvin cycle reactions are not shown in detail.'],
+  },
+  {
+    type: 'concept-map', title: 'Human blood circulation', description: 'Follow blood through the heart, lungs, and body.',
+    subject: 'Biology', explanation: 'The circulatory system uses two connected loops: pulmonary circulation through the lungs and systemic circulation through the body.',
+    nodes: [
+      { id: 'body', label: 'Body tissues', explanation: 'Cells take up oxygen and return carbon dioxide.', position: [70, 180] },
+      { id: 'right', label: 'Right heart', explanation: 'The right side pumps oxygen-poor blood toward the lungs.', position: [300, 300] },
+      { id: 'lungs', label: 'Lungs', explanation: 'Gas exchange adds oxygen to blood and removes carbon dioxide.', position: [550, 180] },
+      { id: 'left', label: 'Left heart', explanation: 'The left side pumps oxygen-rich blood into the aorta.', position: [300, 60] },
+    ],
+    edges: [
+      { source: 'body', target: 'right', label: 'oxygen-poor blood' },
+      { source: 'right', target: 'lungs', label: 'pulmonary artery' },
+      { source: 'lungs', target: 'left', label: 'pulmonary veins' },
+      { source: 'left', target: 'body', label: 'oxygen-rich blood' },
+    ],
+    assumptions: ['The diagram is a simplified educational schematic.'],
+    limitations: ['Valves, vessels, and detailed anatomy are omitted.'],
+  },
+  {
+    type: 'process-diagram', title: 'CPU instruction cycle', description: 'A simplified fetch–decode–execute cycle inside a processor.',
+    subject: 'Computer science', explanation: 'A processor repeatedly fetches an instruction, decodes what it means, executes it, and stores the result.',
+    nodes: [
+      { id: 'fetch', label: 'Fetch', explanation: 'The program counter identifies the next instruction in memory.', position: [60, 120] },
+      { id: 'decode', label: 'Decode', explanation: 'The control unit interprets the instruction and its operands.', position: [300, 120] },
+      { id: 'execute', label: 'Execute', explanation: 'The ALU or another unit performs the requested operation.', position: [540, 120] },
+      { id: 'store', label: 'Store result', explanation: 'The result is written to a register or memory.', position: [780, 120] },
+    ],
+    edges: [
+      { source: 'fetch', target: 'decode', label: 'instruction' },
+      { source: 'decode', target: 'execute', label: 'control signals' },
+      { source: 'execute', target: 'store', label: 'result' },
+      { source: 'store', target: 'fetch', label: 'next instruction' },
+    ],
+    assumptions: ['Shows a basic conceptual cycle.'],
+    limitations: ['Modern processors overlap and reorder work; actual execution is more complex.'],
+  },
+  {
+    type: 'mathematical-simulation', title: 'Quadratic function', description: 'Change the coefficients and see how a parabola transforms.',
+    subject: 'Mathematics', explanation: 'The coefficients control the width and direction of a parabola, while the linear and constant terms shift its position.',
+    template: 'quadratic-function', formula: 'y = ax² + bx + c',
+    variables: [
+      { id: 'a', label: 'a · curvature', min: -3, max: 3, step: 0.1, default: 1, unit: '' },
+      { id: 'b', label: 'b · linear term', min: -8, max: 8, step: 0.5, default: 0, unit: '' },
+      { id: 'c', label: 'c · vertical shift', min: -10, max: 10, step: 0.5, default: -4, unit: '' },
+    ],
+    assumptions: ['Coefficients are treated as real numbers.'],
+    limitations: ['The plotted window shows only a finite part of the curve.'],
+  },
+  {
+    engine: 'mermaid', type: 'flowchart', title: 'Water cycle', description: 'Follow water through evaporation, condensation, precipitation, and collection.',
+    subject: 'Earth science', explanation: 'Solar energy drives evaporation. Water vapor cools and condenses into clouds; precipitation returns water to land and oceans.',
+    source: 'flowchart LR\n  Ocean[Ocean and lakes] -->|solar heat| Evaporation[Evaporation]\n  Plants[Plants] -->|water vapor| Evaporation\n  Evaporation --> Condensation[Condensation into clouds]\n  Condensation --> Precipitation[Precipitation]\n  Precipitation --> Runoff[Runoff and groundwater]\n  Runoff --> Ocean',
+    assumptions: ['This is a simplified representation of the water cycle.'],
+    limitations: ['Local weather, ice storage, and groundwater movement vary by region and are omitted.'],
+  },
+  {
+    engine: 'jsxgraph', type: 'function-plot', template: 'projectile', title: 'Projectile trajectory', description: 'Adjust launch speed and angle to explore a simplified projectile path.',
+    subject: 'Physics', explanation: 'The curve is calculated locally from constant gravity while ignoring air resistance. Adjust the controls to see how launch conditions change the path.',
+    variables: [
+      { id: 'speed', label: 'Launch speed', min: 5, max: 50, step: 1, default: 25, unit: 'm/s' },
+      { id: 'angle', label: 'Launch angle', min: 10, max: 80, step: 1, default: 45, unit: '°' },
+    ],
+    xRange: [0, 80],
+    assumptions: ['Level ground and constant gravitational acceleration of 9.81 m/s².'],
+    limitations: ['Air resistance, wind, and the projectile’s size are ignored.'],
+  },
+  {
+    engine: 'vega-lite', type: 'trend', title: 'Illustrative purchasing power', description: 'A synthetic example of how cumulative price growth changes a fixed amount’s purchasing power.',
+    subject: 'Economics', explanation: 'As prices rise over time, the same nominal amount buys fewer goods. These values are illustrative only and are not historical inflation data.',
+    specification: {
+      data: { values: [{ year: 0, index: 100 }, { year: 1, index: 97 }, { year: 2, index: 93 }, { year: 3, index: 90 }, { year: 4, index: 86 }] },
+      mark: 'line',
+      encoding: {
+        x: { field: 'year', type: 'quantitative', title: 'Illustrative years' },
+        y: { field: 'index', type: 'quantitative', title: 'Purchasing power index' },
+        tooltip: [{ field: 'year', type: 'quantitative' }, { field: 'index', type: 'quantitative' }],
+      },
+    },
+    assumptions: ['A synthetic price index illustrates the relationship; the values are invented for demonstration.'],
+    limitations: ['Real inflation differs across products and regions and is not represented by these synthetic values.'],
+  },
+  {
+    engine: 'excalidraw', type: 'illustration', title: 'Digestive system overview', description: 'A simplified labeled sketch of the digestive tract.',
+    subject: 'Biology', explanation: 'Food moves from the mouth through the esophagus to the stomach and intestines, where digestion and nutrient absorption occur.',
+    elements: [
+      { id: 'mouth', kind: 'ellipse', x: 90, y: 30, width: 130, height: 60, label: 'Mouth' },
+      { id: 'esophagus', kind: 'arrow', x: 150, y: 95, width: 1, height: 75, label: 'Esophagus' },
+      { id: 'stomach', kind: 'ellipse', x: 105, y: 185, width: 170, height: 110, label: 'Stomach' },
+      { id: 'small-intestine', kind: 'rectangle', x: 60, y: 325, width: 260, height: 120, label: 'Small intestine' },
+      { id: 'large-intestine', kind: 'rectangle', x: 30, y: 305, width: 320, height: 165, label: 'Large intestine' },
+    ],
+    assumptions: ['The illustration is a simplified schematic, not to scale.'],
+    limitations: ['Organs, tissue layers, and accessory organs are omitted.'],
+  },
+  {
+    engine: 'echarts', type: 'sankey', title: 'Illustrative household budget flow', description: 'Trace a hypothetical monthly budget into example spending categories.',
+    subject: 'Economics', explanation: 'A Sankey diagram compares flows by width. This small synthetic example shows how one hypothetical income stream may be allocated.',
+    nodes: [{ name: 'Income' }, { name: 'Housing' }, { name: 'Food' }, { name: 'Transport' }, { name: 'Savings' }],
+    links: [
+      { source: 'Income', target: 'Housing', value: 45 },
+      { source: 'Income', target: 'Food', value: 25 },
+      { source: 'Income', target: 'Transport', value: 15 },
+      { source: 'Income', target: 'Savings', value: 15 },
+    ],
+    assumptions: ['All amounts are synthetic shares of an illustrative budget.'],
+    limitations: ['Actual household budgets vary substantially and are not represented.'],
+  },
+  {
+    engine: 'kroki', type: 'architecture', diagramType: 'graphviz', title: 'Browser request path', description: 'A compact architecture view of a browser request to a web service.',
+    subject: 'Computer science', explanation: 'The browser resolves the domain, connects to a web server, and receives a response. Real deployments include additional DNS, security, and network steps.',
+    source: 'digraph G { rankdir=LR; browser [label="Browser"]; dns [label="DNS"]; server [label="Web server"]; browser -> dns [label="resolve"]; dns -> server [label="connect"]; server -> browser [label="response"]; }',
+    assumptions: ['This is a simplified network architecture diagram.'],
+    limitations: ['Caching, TLS negotiation, proxies, and distributed services are not shown.'],
+  },
+]
+
+export const exampleCategories = [
+  { name: 'Money & markets', icon: '◈', index: [0, 1] },
+  { name: 'Physics', icon: '◌', index: [2] },
+  { name: 'Computer science', icon: '⌘', index: [3, 6] },
+  { name: 'Life science', icon: '✳', index: [4, 5] },
+  { name: 'Mathematics', icon: '∑', index: [7] },
+]
