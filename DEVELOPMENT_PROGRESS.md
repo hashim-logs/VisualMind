@@ -47,3 +47,9 @@
 - Chromium rendered all 14 built-in examples plus schema-validated bar chart, timeline, graph, treemap and heatmap specimens. Excalidraw now loads bundled fonts, fits its drawing and uses the correct dark canvas contrast. The digestive example had overlapping labels. Excalidraw and Kroki were also checked in the production build.
 - Kroki requires external access. On this proxy-only network, direct Node fetch failed with ECONNREFUSED. Running with `NODE_USE_ENV_PROXY=1 npm run dev` on Node 24.22.3 allowed the Graphviz example to render using the real Kroki service.
 - Local browser results do not establish live Gemini inference. Google documents [Hydrogen](https://ai.google.dev/gemini-api/docs/models/gemini-4-hydrogen), [generateContent](https://ai.google.dev/api/generate-content) and [project rate limits](https://ai.google.dev/gemini-api/docs/rate-limits). Unauthenticated model lookup and generation both returned 403 PERMISSION_DENIED, ACCESS_DENIED, without quota or retry information.
+
+## Authenticated Hydrogen check
+
+Google returned HTTP 200 for the authenticated model lookup and listed generateContent for models/gemini-4-hydrogen. A direct authenticated generation request returned HTTP 503 UNAVAILABLE with the message “This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.” No quota violations, RetryInfo or Retry-After were returned. The historical 429 was not reproduced and its exact limit remains unknown.
+
+A Chromium submission requesting a study-hours bar chart returned HTTP 504 from VisualMind at both the default 30-second timeout and a temporary 90-second timeout. No generated chart was verified. The direct 503 and app timeouts were separate requests.
